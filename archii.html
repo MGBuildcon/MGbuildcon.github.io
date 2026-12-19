@@ -1,1862 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO-optimized title with keywords -->
-    <title>Architectural Design Services in Bangalore | MG Buildcon Architects</title>
-    <meta name="description" content="MG Buildcon Architects: Leading architectural design services in Bangalore. Specializing in residential, commercial, and industrial projects with sustainable design solutions.">
-    <meta name="keywords" content="architects in Bangalore, architectural design services, residential architects, commercial architects, building design, construction architects, MG Buildcon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary: #d4af37; /* Golden color */
-            --secondary: #1a1a1a; /* Dark background */
-            --accent: #2c5530; /* MG Buildcon green accent */
-            --light: #f8f8f8;
-            --gray: #e0e0e0;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--secondary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Ensure content is visible to crawlers despite animations */
-        .about-section, .services-grid, .strengths-container, .reasons-grid, .faq-container {
-            opacity: 1 !important;
-            transform: none !important;
-            visibility: visible !important;
-        }
-
-        /* Header Styles */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: rgba(26, 26, 26, 0.95);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            color: var(--light);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 2.5rem;
-        }
-
-        nav ul li a {
-            color: var(--light);
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        nav ul li a:hover {
-            color: var(--primary);
-        }
-
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--light);
-        }
-
-        /* Enhanced Hero Section with Architecture Animation */
-        .about-hero {
-            height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-                        url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--light);
-            margin-top: 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-hero-content h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-            animation: fadeInDown 1.5s ease;
-        }
-
-        .about-hero-content p {
-            font-size: 1.5rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            animation: fadeInUp 1.5s ease 0.5s both;
-        }
-
-        .hero-cta {
-            animation: fadeInUp 1.5s ease 1s both;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background-color: var(--primary);
-            color: var(--secondary);
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-            border: 2px solid var(--primary);
-        }
-
-        .cta-button:hover {
-            background-color: transparent;
-            color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Architectural Building Animation */
-        .buildings-container {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 40%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            z-index: 1;
-        }
-
-        .building {
-            width: 80px;
-            margin: 0 10px;
-            background: linear-gradient(to top, #333, #555);
-            border-top-left-radius: 5px;
-            border-top-right-radius: 5px;
-            position: relative;
-            animation: buildingFloat 6s ease-in-out infinite;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .building:nth-child(2) {
-            height: 180px;
-            animation-delay: 0.5s;
-            background: linear-gradient(to top, #2c5530, #3a7a40);
-        }
-
-        .building:nth-child(3) {
-            height: 220px;
-            animation-delay: 1s;
-        }
-
-        .building:nth-child(4) {
-            height: 160px;
-            animation-delay: 1.5s;
-            background: linear-gradient(to top, #2c5530, #3a7a40);
-        }
-
-        .building:nth-child(5) {
-            height: 200px;
-            animation-delay: 2s;
-        }
-
-        .building:nth-child(6) {
-            height: 140px;
-            animation-delay: 2.5s;
-        }
-
-        .building:nth-child(7) {
-            height: 180px;
-            animation-delay: 3s;
-            background: linear-gradient(to top, #2c5530, #3a7a40);
-        }
-
-        .window {
-            position: absolute;
-            width: 15px;
-            height: 20px;
-            background-color: #ffd700;
-            border-radius: 2px;
-            animation: windowGlow 3s infinite alternate;
-        }
-
-        /* Window placements */
-        .building:nth-child(2) .window:nth-child(1) { top: 30px; left: 15px; }
-        .building:nth-child(2) .window:nth-child(2) { top: 30px; right: 15px; }
-        .building:nth-child(2) .window:nth-child(3) { top: 70px; left: 15px; }
-        .building:nth-child(2) .window:nth-child(4) { top: 70px; right: 15px; }
-        .building:nth-child(2) .window:nth-child(5) { top: 110px; left: 15px; }
-        .building:nth-child(2) .window:nth-child(6) { top: 110px; right: 15px; }
-
-        .building:nth-child(3) .window:nth-child(1) { top: 25px; left: 15px; }
-        .building:nth-child(3) .window:nth-child(2) { top: 25px; right: 15px; }
-        .building:nth-child(3) .window:nth-child(3) { top: 60px; left: 15px; }
-        .building:nth-child(3) .window:nth-child(4) { top: 60px; right: 15px; }
-        .building:nth-child(3) .window:nth-child(5) { top: 95px; left: 15px; }
-        .building:nth-child(3) .window:nth-child(6) { top: 95px; right: 15px; }
-        .building:nth-child(3) .window:nth-child(7) { top: 130px; left: 15px; }
-        .building:nth-child(3) .window:nth-child(8) { top: 130px; right: 15px; }
-        .building:nth-child(3) .window:nth-child(9) { top: 165px; left: 15px; }
-        .building:nth-child(3) .window:nth-child(10) { top: 165px; right: 15px; }
-
-        @keyframes buildingFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        @keyframes windowGlow {
-            0% {
-                opacity: 0.7;
-                box-shadow: 0 0 5px #ffd700;
-            }
-            100% {
-                opacity: 1;
-                box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700;
-            }
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* About Content Sections */
-        .about-section {
-            padding: 5rem 10%;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .about-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            display: inline-block;
-            padding-bottom: 10px;
-        }
-
-        .section-title h2:after {
-            content: '';
-            position: absolute;
-            width: 80px;
-            height: 3px;
-            background-color: var(--primary);
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .section-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .intro-text {
-            font-size: 1.2rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            line-height: 1.8;
-        }
-
-        /* Philosophy Section */
-        .philosophy-content {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .philosophy-text {
-            flex: 1;
-        }
-
-        .philosophy-image {
-            flex: 1;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transform: perspective(1000px) rotateY(-5deg);
-            transition: transform 0.5s ease;
-        }
-
-        .philosophy-image:hover {
-            transform: perspective(1000px) rotateY(0deg);
-        }
-
-        .philosophy-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .philosophy-image:hover img {
-            transform: scale(1.05);
-        }
-
-        /* Services Section - Enhanced with text blocks */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .service-card {
-            background: white;
-            border-radius: 10px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: left 0.7s ease;
-        }
-
-        .service-card:hover:before {
-            left: 100%;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .service-icon {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            transition: transform 0.3s ease;
-        }
-
-        .service-card:hover .service-icon {
-            transform: scale(1.2) rotate(5deg);
-        }
-
-        .service-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--secondary);
-        }
-
-        /* Service Details Section - New */
-        .service-details {
-            padding: 5rem 10%;
-            background-color: #f9f9f9;
-        }
-
-        .service-category {
-            margin-bottom: 3rem;
-            background: white;
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .service-category h3 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 0.5rem;
-            display: inline-block;
-        }
-
-        .service-category p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .service-features {
-            list-style: none;
-            margin-top: 1.5rem;
-        }
-
-        .service-features li {
-            margin-bottom: 0.8rem;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .service-features li:before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        /* Strengths Section */
-        .strengths-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .strength-item {
-            text-align: center;
-            padding: 2rem 1rem;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .strength-item:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--primary);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-        }
-
-        .strength-item:hover:before {
-            transform: scaleX(1);
-        }
-
-        .strength-item:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-5px);
-        }
-
-        .strength-item:hover h3,
-        .strength-item:hover .strength-icon {
-            color: white;
-        }
-
-        .strength-icon {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .strength-item h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--secondary);
-            transition: all 0.3s ease;
-        }
-
-        /* Vision Mission Section */
-        .vision-mission {
-            background: var(--secondary);
-            color: var(--light);
-            padding: 5rem 10%;
-            text-align: center;
-        }
-
-        .vision-mission .section-title h2 {
-            color: var(--light);
-        }
-
-        .vm-container {
-            display: flex;
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .vision, .mission {
-            flex: 1;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            transition: transform 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .vision:before, .mission:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.6s ease;
-        }
-
-        .vision:hover:before, .mission:hover:before {
-            transform: translateX(100%);
-        }
-
-        .vision:hover, .mission:hover {
-            transform: translateY(-10px);
-        }
-
-        .vm-container h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        /* Why Choose Us Section */
-        .why-choose-us {
-            padding: 5rem 10%;
-            text-align: center;
-        }
-
-        .reasons-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .reason {
-            padding: 2rem;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .reason:after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background: var(--accent);
-            transition: height 0.3s ease;
-            z-index: -1;
-        }
-
-        .reason:hover:after {
-            height: 100%;
-        }
-
-        .reason:hover {
-            color: white;
-            transform: translateY(-5px);
-        }
-
-        .reason-icon {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .reason:hover .reason-icon {
-            color: white;
-            transform: rotate(360deg);
-        }
-
-        /* FAQ Section - NEW */
-        .faq-section {
-            padding: 5rem 10%;
-            background-color: #f9f9f9;
-        }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            margin-bottom: 1.5rem;
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .faq-item:hover {
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--secondary);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            transition: background 0.3s ease;
-        }
-
-        .faq-question:hover {
-            background: #f8f8f8;
-        }
-
-        .faq-question i {
-            color: var(--primary);
-            transition: transform 0.3s ease;
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            line-height: 1.7;
-        }
-
-        .faq-answer.active {
-            padding: 0 1.5rem 1.5rem;
-            max-height: 500px;
-        }
-
-        .faq-item.active .faq-question i {
-            transform: rotate(180deg);
-        }
-
-        /* Projects Section */
-        .projects-section {
-            padding: 5rem 10%;
-        }
-
-        .projects-filter {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .filter-btn {
-            padding: 0.7rem 1.5rem;
-            background: white;
-            border: 2px solid var(--primary);
-            color: var(--secondary);
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-image {
-            height: 250px;
-            background-color: #f0f0f0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .project-card:hover .project-image img {
-            transform: scale(1.05);
-        }
-
-        .project-info {
-            padding: 1.5rem;
-        }
-
-        .project-info h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--secondary);
-        }
-
-        .project-location {
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .project-location i {
-            margin-right: 0.5rem;
-        }
-
-        .project-details {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-
-        .project-detail {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .project-detail span:first-child {
-            font-weight: 600;
-            color: var(--secondary);
-        }
-
-        .project-detail span:last-child {
-            color: #666;
-        }
-
-        .project-client {
-            border-top: 1px solid var(--gray);
-            padding-top: 1rem;
-            font-style: italic;
-            color: #666;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--secondary);
-            color: var(--light);
-            padding: 3rem 10% 1rem;
-            text-align: center;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-
-        .footer-logo {
-            flex: 1;
-            min-width: 300px;
-            text-align: left;
-            margin-bottom: 2rem;
-        }
-
-        .footer-logo h3 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .footer-links {
-            flex: 1;
-            min-width: 200px;
-            margin-bottom: 2rem;
-        }
-
-        .footer-links h4 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .footer-links ul {
-            list-style: none;
-        }
-
-        .footer-links ul li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links ul li a {
-            color: var(--light);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links ul li a:hover {
-            color: var(--primary);
-        }
-
-        .footer-contact {
-            flex: 1;
-            min-width: 250px;
-            text-align: left;
-            margin-bottom: 2rem;
-        }
-
-        .footer-contact h4 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .copyright {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 1.5rem;
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        /* Responsive Design */
-        @media screen and (max-width: 1024px) {
-            .philosophy-content {
-                flex-direction: column;
-            }
-            
-            .vm-container {
-                flex-direction: column;
-            }
-        }
-
-        @media screen and (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-
-            nav ul {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background-color: var(--secondary);
-                flex-direction: column;
-                align-items: center;
-                padding-top: 2rem;
-                transition: left 0.3s ease;
-                z-index: 1000;
-            }
-
-            nav ul.active {
-                left: 0;
-            }
-
-            nav ul li {
-                margin: 1.5rem 0;
-            }
-
-            .about-hero-content h1 {
-                font-size: 2.5rem;
-            }
-
-            .about-section, .service-details, .faq-section {
-                padding: 3rem 5%;
-            }
-
-            .section-title h2 {
-                font-size: 2rem;
-            }
-
-            .footer-content {
-                flex-direction: column;
-            }
-
-            .footer-logo, .footer-links, .footer-contact {
-                text-align: center;
-            }
-
-            .building {
-                width: 50px;
-                margin: 0 5px;
-            }
-        }
-
-        @media screen and (max-width: 480px) {
-            .about-hero-content h1 {
-                font-size: 2rem;
-            }
-
-            .about-hero-content p {
-                font-size: 1rem;
-            }
-
-            .section-title h2 {
-                font-size: 1.8rem;
-            }
-
-            .service-card, .strength-item, .reason, .service-category {
-                padding: 1.5rem;
-            }
-
-            .building {
-                width: 30px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architectural Design, 2D Floor Plans & 3D Elevations | MG Buildcon Bengaluru</title>
+  <meta name="description" content="Custom Vastu-compliant 2D floor plans, structural engineering, BBMP sanction drawings & photorealistic 3D elevations in Bengaluru by MG Buildcon.">
+  <!-- MG Buildcon SEO & Schema -->
+  <meta name="keywords" content="architectural design bangalore, 2D floor plans bengaluru, 3D house elevation bangalore, vastu home plans bangalore, BBMP approval drawings, MG Buildcon">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mgbuildcon.in/archii.html">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MG Buildcon Pvt Ltd">
+  <meta property="og:title" content="Architectural Design, 2D Floor Plans & 3D Elevations | MG Buildcon Bengaluru">
+  <meta property="og:description" content="Custom Vastu-compliant 2D floor plans, structural engineering, BBMP sanction drawings & photorealistic 3D elevations in Bengaluru by MG Buildcon.">
+  <meta property="og:url" content="https://mgbuildcon.in/archii.html">
+  <meta property="og:image" content="https://mgbuildcon.in/images/generated/hero-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architectural Design, 2D Floor Plans & 3D Elevations | MG Buildcon Bengaluru">
+  <meta name="twitter:description" content="Custom Vastu-compliant 2D floor plans, structural engineering, BBMP sanction drawings & photorealistic 3D elevations in Bengaluru by MG Buildcon.">
+  <meta name="twitter:image" content="https://mgbuildcon.in/images/generated/hero-home.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mgbuildcon.in/"}, {"@type": "ListItem", "position": 2, "name": "Architectural Design", "item": "https://mgbuildcon.in/archii.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Architectural Design", "serviceType": "Turnkey House Construction & Design", "provider": {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://mgbuildcon.in/#organization", "name": "MG Buildcon Pvt Ltd", "url": "https://mgbuildcon.in/", "logo": "https://mgbuildcon.in/images/IMG-20250508-WA0002.png", "image": "https://mgbuildcon.in/images/generated/hero-home.jpg", "description": "Turnkey residential, rental, and commercial house construction, architectural design, and interior solutions in Bengaluru, Karnataka.", "telephone": "+91-9880166879", "email": "mgbuildcon2025@gmail.com", "priceRange": "₹1,999 - ₹3,499 / sq.ft.", "founder": {"@type": "Person", "name": "Kushal Gowda K M"}, "address": {"@type": "PostalAddress", "streetAddress": "No. 96/127, 1st Floor, 7th Main Road, 4th Block Jayanagar", "addressLocality": "Bengaluru", "addressRegion": "KA", "postalCode": "560011", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 12.9295, "longitude": 77.5819}, "areaServed": ["Bengaluru", "Jayanagar", "JP Nagar", "Anjanapura", "Kengeri", "Whitefield", "Electronic City", "Sarjapur", "Yelahanka", "Channapatna"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "18:30"}], "sameAs": ["https://www.instagram.com/mgbuildcon2025/"]}, "areaServed": "Bengaluru, Karnataka", "url": "https://mgbuildcon.in/archii.html"}</script>
+  <!-- /MG Buildcon SEO & Schema -->
+  <link rel="icon" type="image/png" href="images/IMG-20250508-WA0002.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=20261219">
+  <link rel="stylesheet" href="css/pages.css?v=20261219">
+  <!-- Google tag (gtag.js) - MG Buildcon GA4 (G-DYK1NRLFQZ) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYK1NRLFQZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DYK1NRLFQZ', { send_page_view: false });
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T5B2C3K4');</script>
+  <!-- End Google Tag Manager -->
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <a href="index.html" class="logo">
-            <!-- Logo Image Added Here -->
-            <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon Architects Logo" style="width: 45px; height: 45px; border-radius: 8px;">
-            MG <span>Buildcon Architects</span>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5B2C3K4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon Pvt Ltd Logo">
+          <div class="brand-wordmark">
+            <strong><span>MG</span> Buildcon</strong>
+            <small>Turnkey Home Builders • Bengaluru</small>
+          </div>
         </a>
-        <div class="menu-toggle">
-            <i class="fas fa-bars"></i>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="packages.html" class="active">Packages</a></li>
-                <li><a href="projects.html">Projects</a></li>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item dropdown">
+            <a href="construction.html" class="nav-link active">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="designer.html"><i class="fas fa-cubes"></i> 3D Building Studio</a></li>
+              <li><a href="construction.html"><i class="fas fa-hard-hat"></i> Turnkey Construction</a></li>
+              <li><a href="archii.html"><i class="fas fa-drafting-compass"></i> Architectural Design</a></li>
+              <li><a href="interior.html"><i class="fas fa-couch"></i> Interior Design</a></li>
+              <li><a href="packages.html"><i class="fas fa-layer-group"></i> Design Packages</a></li>
             </ul>
-        </nav>
-    </header>
-
-    <!-- Enhanced Hero Section with Architecture Animation -->
-    <section class="about-hero">
-        <div class="about-hero-content">
-            <h1>MG Buildcon Architects</h1>
-            <p>Leading architectural design services in Bangalore - Creating spaces that inspire, sustain, and stand the test of time</p>
-            <div class="hero-cta">
-                <a href="#contact" class="cta-button">Get In Touch</a>
-            </div>
+          </li>
+          <li class="nav-item"><a href="designer.html" class="nav-link nav-designer-link"><i class="fas fa-cubes"></i> 3D Designer</a></li>
+          <li class="nav-item"><a href="project.html" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="index.html#packages" class="nav-link">Packages</a></li>
+          <li class="nav-item"><a href="calculator.html" class="nav-link">Cost Calculator</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="careers.html" class="nav-link">Careers</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="tel:+919880166879" class="nav-phone"><i class="fas fa-phone-alt"></i> +91 98801 66879</a>
+          <button type="button" class="btn btn-primary nav-cta" data-open-quote>Get Free Quote</button>
+          <button type="button" class="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
         </div>
-        
-        <!-- Animated Buildings -->
-        <div class="buildings-container">
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
-            <div class="building">
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-                <div class="window"></div>
-            </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image: url('images/Archi/2.jpg');">
+    <div class="container">
+      <span class="breadcrumb-pill"><i class="fas fa-drafting-compass"></i> MG Buildcon Architects</span>
+      <h1>Architectural Design &amp; <span>3D Visualization</span></h1>
+      <p>Space-optimized floor plans, Vastu-aligned layouts, structural GFC drawings, and photorealistic 3D elevations crafted in Bengaluru.</p>
+      <div class="page-hero-actions">
+        <a href="packages.html" class="btn btn-primary">View Design Packages</a>
+        <button type="button" class="btn btn-gold" data-open-quote>Consult an Architect</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">What We Deliver</span>
+        <h2>Complete Architectural &amp; Structural Engineering</h2>
+        <p>Every square foot is thoughtfully planned for natural ventilation, sunlight, structural safety, and BBMP bylaw compliance.</p>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="info-card">
+          <div class="info-card-icon"><i class="fas fa-ruler-combined"></i></div>
+          <h3>2D Vastu Floor Plans</h3>
+          <p>Multiple concept iterations tailored to your plot facing, room sizes, parking circulation, and natural light.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-card-icon"><i class="fas fa-cube"></i></div>
+          <h3>3D Elevations &amp; Walkthroughs</h3>
+          <p>Photorealistic exterior renders with material palettes, lighting previews, and facade cladding concepts.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-card-icon"><i class="fas fa-stamp"></i></div>
+          <h3>Structural &amp; BBMP Approvals</h3>
+          <p>Detailed footing, column, beam, and slab reinforcement drawings plus MEP layouts and sanction support.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Architectural Portfolio</span>
+        <h2>Signature Residential Designs Across Bengaluru</h2>
+        <p>Filter through villas, modern apartments, and contemporary bungalows designed by our architecture studio.</p>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all">All Designs</button>
+        <button type="button" class="filter-pill" data-filter="villa">Villas</button>
+        <button type="button" class="filter-pill" data-filter="apartment">Apartments</button>
+        <button type="button" class="filter-pill" data-filter="bungalow">Bungalows</button>
+      </div>
+
+      <div class="projects-grid-3">
+        <article class="project-card-v2" data-category="villa">
+          <div class="project-media">
+            <span class="project-status-badge badge-completed">Villa</span>
+            <div class="project-slides"><div class="project-slide"><img src="images/generated/service-residential.jpg" alt="Luxury Villa in Whitefield"></div></div>
+          </div>
+          <div class="project-body">
+            <h3>Luxury Glass &amp; Stone Villa</h3>
+            <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Whitefield, Bengaluru</div>
+            <div class="project-meta-row"><span><i class="fas fa-ruler-combined"></i> 4,500 sq.ft.</span><span><i class="fas fa-user"></i> Mr. &amp; Mrs. Rajesh Kumar</span></div>
+          </div>
+        </article>
+
+        <article class="project-card-v2" data-category="apartment">
+          <div class="project-media">
+            <span class="project-status-badge badge-ongoing">Apartment</span>
+            <div class="project-slides"><div class="project-slide"><img src="images/Archi/2.jpg" alt="Modern Apartment in Koramangala"></div></div>
+          </div>
+          <div class="project-body">
+            <h3>Modern Urban Residence</h3>
+            <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Koramangala, Bengaluru</div>
+            <div class="project-meta-row"><span><i class="fas fa-ruler-combined"></i> 1,800 sq.ft.</span><span><i class="fas fa-user"></i> Dr. Priya Sharma</span></div>
+          </div>
+        </article>
+
+        <article class="project-card-v2" data-category="bungalow">
+          <div class="project-media">
+            <span class="project-status-badge badge-completed">Bungalow</span>
+            <div class="project-slides"><div class="project-slide"><img src="images/Archi/3.jpg" alt="Heritage Bungalow Sadashivanagar"></div></div>
+          </div>
+          <div class="project-body">
+            <h3>Heritage Courtyard Bungalow</h3>
+            <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Sadashivanagar, Bengaluru</div>
+            <div class="project-meta-row"><span><i class="fas fa-ruler-combined"></i> 5,200 sq.ft.</span><span><i class="fas fa-user"></i> Mr. Anil Mehta</span></div>
+          </div>
+        </article>
+
+        <article class="project-card-v2" data-category="villa">
+          <div class="project-media">
+            <span class="project-status-badge badge-completed">Villa</span>
+            <div class="project-slides"><div class="project-slide"><img src="images/generated/hero-home.jpg" alt="Contemporary Villa HSR Layout"></div></div>
+          </div>
+          <div class="project-body">
+            <h3>Contemporary Cantilever Villa</h3>
+            <div class="project-loc"><i class="fas fa-map-marker-alt"></i> HSR Layout, Bengaluru</div>
+            <div class="project-meta-row"><span><i class="fas fa-ruler-combined"></i> 3,800 sq.ft.</span><span><i class="fas fa-user"></i> Mr. &amp; Mrs. Sanjay Patel</span></div>
+          </div>
+        </article>
+
+        <article class="project-card-v2" data-category="apartment">
+          <div class="project-media">
+            <span class="project-status-badge badge-ongoing">Penthouse</span>
+            <div class="project-slides"><div class="project-slide"><img src="images/generated/service-rental.jpg" alt="Indiranagar Row Residences"></div></div>
+          </div>
+          <div class="project-body">
+            <h3>Timber Cladded Row Villas</h3>
+            <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Indiranagar, Bengaluru</div>
+            <div class="project-meta-row"><span><i class="fas fa-ruler-combined"></i> 2,400 sq.ft.</span><span><i class="fas fa-user"></i> Ms. Kavita Reddy</span></div>
+          </div>
+        </article>
+
+        <article class="project-card-v2" data-category="bungalow">
+          <div class="project-media">
+            <span class="project-status-badge badge-completed">Bungalow</span>
+            <div class="project-slides"><div class="project-slide"><img src="images/Archi/9.webp" alt="Eco Bungalow Bannerghatta"></div></div>
+          </div>
+          <div class="project-body">
+            <h3>Eco-Friendly Garden Bungalow</h3>
+            <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Bannerghatta, Bengaluru</div>
+            <div class="project-meta-row"><span><i class="fas fa-ruler-combined"></i> 4,800 sq.ft.</span><span><i class="fas fa-user"></i> Mr. Deepak Joshi</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon Pvt Ltd">
+          <p>Turnkey residential &amp; commercial construction company in Bengaluru delivering architectural excellence, transparent pricing, and 154-point quality assurance.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/mgbuildcon2025?bqrl=MTdvMWRrc2thNTRobA==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/919880166879" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
         </div>
-    </section>
-
-    <!-- Introduction Section -->
-    <section class="about-section" id="intro">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Who We Are</h2>
-            </div>
-            <div class="intro-text">
-                <p>At MG Buildcon Architects, we are more than just builders — we are creators of spaces that inspire, sustain, and stand the test of time. Established with a vision to redefine architectural excellence and modern living, MG Buildcon Architects has steadily grown into a trusted name in the field of architecture, construction, and real estate development.</p>
-                <p>As leading architects in Bangalore, we combine innovative design with practical functionality to deliver exceptional architectural solutions for residential, commercial, and industrial projects.</p>
-            </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="project.html">Our Projects</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Philosophy Section -->
-    <section class="about-section" id="philosophy">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Our Philosophy</h2>
-            </div>
-            <div class="philosophy-content">
-                <div class="philosophy-text">
-                    <p>We believe that a building is not just a structure made of concrete and steel, but a reflection of dreams, aspirations, and lifestyles. Every project we take on is designed to balance aesthetic appeal, functional design, and long-term value. Our work is driven by a deep respect for craftsmanship, sustainability, and innovation.</p>
-                    <p>Our approach combines creative vision with technical expertise to deliver spaces that not only meet but exceed our clients' expectations. We see each project as an opportunity to create something meaningful that will endure for generations.</p>
-                </div>
-                <div class="philosophy-image">
-                    <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Architectural Design">
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="construction.html">Turnkey Construction</a></li>
+            <li><a href="archii.html">Architectural Design</a></li>
+            <li><a href="interior.html">Interior Design</a></li>
+            <li><a href="packages.html">Design Packages</a></li>
+            <li><a href="calculator.html">Cost Calculator</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="about-section" id="services">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>What We Do</h2>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <h3>Residential Architecture</h3>
-                    <p>Creating homes that bring comfort, elegance, and practicality to everyday living.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h3>Commercial Architecture</h3>
-                    <p>Designing modern business environments that encourage growth, collaboration, and productivity.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-industry"></i>
-                    </div>
-                    <h3>Industrial & Infrastructure</h3>
-                    <p>Delivering robust, efficient, and future-ready developments.</p>
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Bengaluru HQ</h4>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>No. 96/127, 1st Floor, 7th Main Road, 4th Block Jayanagar, Bengaluru - 560011</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+919880166879">+91 98801 66879</a></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:mgbuildcon2025@gmail.com">mgbuildcon2025@gmail.com</a></div>
         </div>
-    </section>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MG Buildcon Pvt Ltd. All Rights Reserved.</span>
+        <span>Designed by <strong>Jeevan K S</strong></span>
+      </div>
+    </div>
+  </footer>
 
-    <!-- Service Details Section - NEW -->
-    <section class="service-details">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Our Architectural Services</h2>
-            </div>
-            
-            <div class="service-category">
-                <h3>Residential Architecture Design in Bangalore</h3>
-                <p>At MG Buildcon Architects, we specialize in creating bespoke residential spaces that reflect your personality and lifestyle. Our residential architecture services in Bangalore include:</p>
-                <ul class="service-features">
-                    <li>Custom home design and planning</li>
-                    <li>Villa and bungalow architecture</li>
-                    <li>Apartment and duplex design</li>
-                    <li>Space optimization and interior-exterior integration</li>
-                    <li>Sustainable and eco-friendly home design</li>
-                    <li>Renovation and extension services</li>
-                </ul>
-                <p>Our residential architects work closely with you to understand your needs, preferences, and budget, ensuring that every home we design is both beautiful and functional.</p>
-            </div>
-            
-            <div class="service-category">
-                <h3>Commercial Architecture Services</h3>
-                <p>We design commercial spaces that foster productivity, collaboration, and business growth. Our commercial architecture expertise includes:</p>
-                <ul class="service-features">
-                    <li>Office building design and planning</li>
-                    <li>Retail and showroom architecture</li>
-                    <li>Hotel and hospitality design</li>
-                    <li>Healthcare facility planning</li>
-                    <li>Educational institution architecture</li>
-                    <li>Mixed-use development design</li>
-                </ul>
-                <p>As experienced commercial architects in Bangalore, we understand the unique requirements of business spaces and create designs that enhance workflow, brand image, and customer experience.</p>
-            </div>
-            
-            <div class="service-category">
-                <h3>Industrial & Infrastructure Architecture</h3>
-                <p>Our industrial architecture services focus on creating efficient, safe, and sustainable spaces for manufacturing, warehousing, and infrastructure:</p>
-                <ul class="service-features">
-                    <li>Factory and manufacturing plant design</li>
-                    <li>Warehouse and storage facility planning</li>
-                    <li>Industrial park development</li>
-                    <li>Infrastructure project design</li>
-                    <li>Utility building architecture</li>
-                    <li>Compliance and safety-focused design</li>
-                </ul>
-                <p>We combine functionality with innovation to create industrial spaces that optimize operations while prioritizing worker safety and environmental sustainability.</p>
-            </div>
-        </div>
-    </section>
+  <button type="button" class="sticky-quote-tab" data-open-quote>Get Quote</button>
+  <div class="floating-social-stack">
+    <a href="https://www.instagram.com/mgbuildcon2025?bqrl=MTdvMWRrc2thNTRobA==" class="instagram-float" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span>Follow us on Instagram</span></a>
+    <a href="https://wa.me/919880166879" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>Chat on WhatsApp</span></a>
+  </div>
 
-    <!-- Strengths Section -->
-    <section class="about-section" id="strengths">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Our Strengths</h2>
-            </div>
-            <div class="strengths-container">
-                <div class="strength-item">
-                    <div class="strength-icon">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <h3>Quality Assurance</h3>
-                    <p>Every project undergoes rigorous quality checks to meet the highest industry standards.</p>
-                </div>
-                <div class="strength-item">
-                    <div class="strength-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3>Innovation in Design</h3>
-                    <p>Blending creativity with cutting-edge technology to craft unique and functional spaces.</p>
-                </div>
-                <div class="strength-item">
-                    <div class="strength-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Transparency & Trust</h3>
-                    <p>Maintaining clear communication and ethical practices in every step of the journey.</p>
-                </div>
-                <div class="strength-item">
-                    <div class="strength-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h3>Timely Delivery</h3>
-                    <p>Efficient project management ensures that we deliver as promised, without compromising quality.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div><h3>Book Architectural Consultation</h3><p>Speak with our principal architects in Jayanagar</p></div>
+        <button type="button" class="modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="modalQuoteForm">
+          <div class="quote-form-grid">
+            <div class="form-field full"><label>Full Name <span>*</span></label><input type="text" name="name" class="form-input" required></div>
+            <div class="form-field"><label>Mobile Number <span>*</span></label><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" name="phone" class="form-input" required></div></div>
+            <div class="form-field"><label>Plot Location <span>*</span></label><input type="text" name="location" class="form-input" required></div>
+            <div class="form-field"><label>Plot Size (sq.ft.) <span>*</span></label><input type="text" name="plotSize" class="form-input" required></div>
+            <div class="form-field"><label>Package</label><select id="modalPackage" name="package" class="form-input"><option value="Architecture Silver Package">Architecture Silver</option><option value="Architecture Gold Package" selected>Architecture Gold</option><option value="Architecture Diamond Package">Architecture Diamond</option></select></div>
+            <div class="form-field full"><button type="submit" class="btn btn-whatsapp form-submit-btn"><i class="fab fa-whatsapp"></i> Send Quote on WhatsApp</button></div>
+          </div>
+          <div id="modalFormStatus" class="form-status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
 
-    <!-- Vision & Mission Section -->
-    <section class="vision-mission about-section" id="vision-mission">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Our Vision & Mission</h2>
-            </div>
-            <div class="vm-container">
-                <div class="vision">
-                    <h3>Our Vision</h3>
-                    <p>To be a leader in architecture and construction by shaping sustainable spaces that enrich lives and communities.</p>
-                </div>
-                <div class="mission">
-                    <h3>Our Mission</h3>
-                    <p>To design and deliver world-class projects with integrity, innovation, and excellence, while keeping customer satisfaction at the core of everything we do.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="lightbox-modal" id="projectLightbox">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+      <img id="lightboxImage" src="" alt="Preview">
+      <p id="lightboxCaption" style="color:#fff;margin-top:12px;font-weight:600;"></p>
+    </div>
+  </div>
 
-    <!-- Why Choose Us Section -->
-    <section class="why-choose-us about-section" id="why-choose">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Why Choose MG Buildcon Architects?</h2>
-            </div>
-            <div class="reasons-grid">
-                <div class="reason">
-                    <div class="reason-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3>Expert Team</h3>
-                    <p>Years of expertise with a team of skilled professionals passionate about building with purpose.</p>
-                </div>
-                <div class="reason">
-                    <div class="reason-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <h3>Proven Excellence</h3>
-                    <p>Every project is a lasting symbol of trust and excellence from foundation to finishing touch.</p>
-                </div>
-                <div class="reason">
-                    <div class="reason-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>Client-Centric Approach</h3>
-                    <p>We are committed to turning your ideas into enduring realities with personalized service.</p>
-                </div>
-                <div class="reason">
-                    <div class="reason-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3>Sustainable Practices</h3>
-                    <p>We integrate eco-friendly solutions to create buildings that respect the environment.</p>
-                </div>
-            </div>
-            <div class="intro-text" style="margin-top: 3rem;">
-                <p><strong>MG Buildcon Architects – Building Dreams, Designing Futures.</strong></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section - NEW -->
-    <section class="faq-section" id="faq">
-        <div class="section-content">
-            <div class="section-title">
-                <h2>Frequently Asked Questions</h2>
-            </div>
-            <div class="faq-container">
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What areas do you serve as architects in Bangalore?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>MG Buildcon Architects serves all areas of Bangalore and surrounding regions. We have completed projects in Whitefield, Koramangala, Indiranagar, Jayanagar, HSR Layout, Sadashivanagar, JP Nagar, Malleshwaram, Yelahanka, Electronic City, and Bannerghatta among others.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What is the process for starting an architectural project with you?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Our architectural design process includes: 1) Initial consultation to understand your requirements, 2) Site analysis and feasibility study, 3) Concept design development, 4) Detailed design and planning, 5) 3D visualization and walkthroughs, 6) Construction documentation, and 7) Site supervision during construction.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>How long does an architectural project typically take?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>The timeline varies based on project complexity and scale. For residential projects: 2-4 months for design development and approvals, plus construction time. Commercial projects: 3-6 months for design and approvals. We provide detailed timelines during our initial consultation based on your specific project requirements.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Do you provide 3D visualization of architectural designs?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes, we provide comprehensive 3D visualizations, walkthroughs, and virtual reality experiences for all our projects. This helps clients visualize the final outcome before construction begins and allows for modifications at the design stage, saving time and resources.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What makes your residential architecture services unique?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Our residential architecture approach combines: personalized design based on client lifestyle, sustainable building practices, smart home integration, space optimization techniques, and a perfect balance between aesthetic appeal and functionality. We treat each home as a unique reflection of its inhabitants.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Do you handle building permits and approvals?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes, we provide complete assistance with building permits, approvals, and regulatory compliance. Our team is experienced with Bangalore's building bylaws, BBMP regulations, and other local requirements, ensuring a smooth approval process for your project.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What sustainable design practices do you incorporate?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>We integrate various sustainable practices including: energy-efficient building orientation, rainwater harvesting systems, solar energy integration, green roofing, natural ventilation optimization, use of sustainable materials, water recycling systems, and waste management solutions.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Can you work with existing structures for renovation projects?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Absolutely. We specialize in architectural renovation and remodeling projects. Our approach involves assessing the existing structure, identifying opportunities for improvement, and creating designs that enhance both functionality and aesthetics while respecting the original architecture.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects-section">
-        <div class="section-title">
-            <h2>Featured Residential Projects</h2>
-        </div>
-
-        <div class="projects-filter">
-            <button class="filter-btn active" data-filter="all">All Projects</button>
-            <button class="filter-btn" data-filter="villa">Villas</button>
-            <button class="filter-btn" data-filter="apartment">Apartments</button>
-            <button class="filter-btn" data-filter="bungalow">Bungalows</button>
-        </div>
-
-        <div class="projects-grid">
-            <!-- Project 1 -->
-            <div class="project-card" data-category="villa">
-                <div class="project-image">
-                    <img src="images/Archi/1.webp" alt="Luxury Villa in Whitefield">
-                </div>
-                <div class="project-info">
-                    <h3>Luxury Villa in Whitefield</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Whitefield, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>4500 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2023</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Villa</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Mr. & Mrs. Rajesh Kumar
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card" data-category="apartment">
-                <div class="project-image">
-                    <img src="images/Archi/2.jpg" alt="Modern Apartment in Koramangala">
-                </div>
-                <div class="project-info">
-                    <h3>Modern Apartment in Koramangala</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Koramangala, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>1800 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2022</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Apartment</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Dr. Priya Sharma
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card" data-category="bungalow">
-                <div class="project-image">
-                    <img src="images/Archi/3.jpg" alt="Heritage Bungalow in Sadashivanagar">
-                </div>
-                <div class="project-info">
-                    <h3>Heritage Bungalow in Sadashivanagar</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Sadashivanagar, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>5200 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2021</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Bungalow</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Mr. Anil Mehta
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="project-card" data-category="villa">
-                <div class="project-image">
-                    <img src="images/Archi/4.jpg" alt="Contemporary Villa in HSR Layout">
-                </div>
-                <div class="project-info">
-                    <h3>Contemporary Villa in HSR Layout</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> HSR Layout, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>3800 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2023</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Villa</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Mr. & Mrs. Sanjay Patel
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="project-card" data-category="apartment">
-                <div class="project-image">
-                    <img src="images/Archi/5.jpg" alt="Penthouse in Indiranagar">
-                </div>
-                <div class="project-info">
-                    <h3>Penthouse in Indiranagar</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Indiranagar, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>2400 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2022</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Apartment</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Ms. Kavita Reddy
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 6 -->
-            <div class="project-card" data-category="bungalow">
-                <div class="project-image">
-                    <img src="images/Archi/6.jpg" alt="Modern Bungalow in JP Nagar">
-                </div>
-                <div class="project-info">
-                    <h3>Modern Bungalow in JP Nagar</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> JP Nagar, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>3500 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2020</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Bungalow</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Mr. Vikram Singh
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 7 -->
-            <div class="project-card" data-category="villa">
-                <div class="project-image">
-                    <img src="images/Archi/7.jpg" alt="Luxury Villa in Yelahanka">
-                </div>
-                <div class="project-info">
-                    <h3>Luxury Villa in Yelahanka</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Yelahanka, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>4200 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2022</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Villa</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Mr. & Mrs. Ramesh Iyer
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 8 -->
-            <div class="project-card" data-category="apartment">
-                <div class="project-image">
-                    <img src="images/Archi/8.webp" alt="Duplex Apartment in Malleshwaram">
-                </div>
-                <div class="project-info">
-                    <h3>Duplex Apartment in Malleshwaram</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Malleshwaram, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>2200 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2021</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Apartment</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Dr. & Mrs. Aruna Desai
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 9 -->
-            <div class="project-card" data-category="bungalow">
-                <div class="project-image">
-                    <img src="images/Archi/9.webp" alt="Eco-Friendly Bungalow in Bannerghatta">
-                </div>
-                <div class="project-info">
-                    <h3>Eco-Friendly Bungalow in Bannerghatta</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Bannerghatta, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>4800 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2023</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Bungalow</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Mr. Deepak Joshi
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 10 -->
-            <div class="project-card" data-category="villa">
-                <div class="project-image">
-                    <img src="images/Archi/10.webp" alt="Minimalist Villa in Electronic City">
-                </div>
-                <div class="project-info">
-                    <h3>Minimalist Villa in Electronic City</h3>
-                    <div class="project-location">
-                        <i class="fas fa-map-marker-alt"></i> Electronic City, Bangalore
-                    </div>
-                    <div class="project-details">
-                        <div class="project-detail">
-                            <span>Area</span>
-                            <span>3200 sq.ft.</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Year</span>
-                            <span>2022</span>
-                        </div>
-                        <div class="project-detail">
-                            <span>Type</span>
-                            <span>Villa</span>
-                        </div>
-                    </div>
-                    <div class="project-client">
-                        Client: Ms. Sunita Gupta
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-content">
-            <div class="footer-logo">
-                <h3>MG Buildcon Architects</h3>
-                <p>Leading architectural design services in Bangalore - Creators of spaces that inspire, sustain, and stand the test of time.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="packages.html">Packages</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h4>Contact Info</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Jayanagar, Bangalore - 560011</p>
-                <p><i class="fas fa-phone"></i> +91 9880166879</p>
-                <p><i class="fas fa-envelope"></i> mgbuildcon@gmail.com</p>
-            </div>
-        </div>
-        <div class="copyright">
-            <p>&copy; 2025 MG Buildcon Architects. All Rights Reserved. | Designed by JRS Creative Studio</p>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
-        });
-
-        // Scroll Animation for Sections
-        document.addEventListener('DOMContentLoaded', function() {
-            const aboutSections = document.querySelectorAll('.about-section');
-            
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            const observer = new IntersectionObserver(function(entries, observer) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
-            
-            aboutSections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            // Smooth scrolling for anchor links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    if(targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if(targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                        
-                        // Close mobile menu if open
-                        document.querySelector('nav ul').classList.remove('active');
-                    }
-                });
-            });
-            
-            // Header scroll effect
-            window.addEventListener('scroll', function() {
-                const header = document.querySelector('header');
-                if (window.scrollY > 100) {
-                    header.style.background = 'rgba(26, 26, 26, 0.98)';
-                    header.style.padding = '1rem 5%';
-                } else {
-                    header.style.background = 'rgba(26, 26, 26, 0.95)';
-                    header.style.padding = '1.5rem 5%';
-                }
-            });
-            
-            // Project filtering
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const projectCards = document.querySelectorAll('.project-card');
-            
-            filterButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    // Remove active class from all buttons
-                    filterButtons.forEach(btn => btn.classList.remove('active'));
-                    
-                    // Add active class to clicked button
-                    this.classList.add('active');
-                    
-                    const filterValue = this.getAttribute('data-filter');
-                    
-                    projectCards.forEach(card => {
-                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                            card.style.display = 'block';
-                            setTimeout(() => {
-                                card.style.opacity = '1';
-                                card.style.transform = 'scale(1)';
-                            }, 10);
-                        } else {
-                            card.style.opacity = '0';
-                            card.style.transform = 'scale(0.8)';
-                            setTimeout(() => {
-                                card.style.display = 'none';
-                            }, 300);
-                        }
-                    });
-                });
-            });
-            
-            // FAQ functionality
-            const faqQuestions = document.querySelectorAll('.faq-question');
-            
-            faqQuestions.forEach(question => {
-                question.addEventListener('click', function() {
-                    const faqItem = this.parentElement;
-                    const answer = this.nextElementSibling;
-                    
-                    // Close other FAQ items
-                    document.querySelectorAll('.faq-item').forEach(item => {
-                        if (item !== faqItem) {
-                            item.classList.remove('active');
-                            item.querySelector('.faq-answer').classList.remove('active');
-                        }
-                    });
-                    
-                    // Toggle current FAQ item
-                    faqItem.classList.toggle('active');
-                    answer.classList.toggle('active');
-                });
-            });
-        });
-    </script>
+  <script src="js/analytics.js?v=20261219"></script>
+  <script src="js/main.js?v=20261219"></script>
+  <script src="js/projects.js?v=20261219"></script>
+  <script src="js/forms.js?v=20261219"></script>
 </body>
 </html>

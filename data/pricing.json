@@ -1,0 +1,37 @@
+{
+  "constructionRates": {
+    "standard": 1999,
+    "premium": 2249,
+    "luxury": 2699,
+    "ultra_luxury": 3499
+  },
+  "currency": "INR",
+  "unit": "sqft",
+  "lastUpdated": "2026-12-19",
+  "categoryShares": {
+    "civilConstruction": 0.28,
+    "structuralMaterials": 0.24,
+    "flooring": 0.08,
+    "painting": 0.05,
+    "electrical": 0.06,
+    "plumbing": 0.06,
+    "interiorFurniture": 0.07,
+    "kitchen": 0.04,
+    "bathroom": 0.03,
+    "doorsAndWindows": 0.04,
+    "exteriorFinishing": 0.03,
+    "landscaping": 0.01,
+    "additionalFacilities": 0.01
+  },
+  "contingencyPercent": 0.05,
+  "labourRatio": 0.32,
+  "extras": {
+    "liftPerFloor": 185000,
+    "swimmingPool": 650000,
+    "terraceGardenPerSqft": 220,
+    "solarPerKw": 62000,
+    "rainwaterHarvesting": 55000,
+    "compoundWallPerRft": 1450,
+    "mainGate": 85000
+  }
+}

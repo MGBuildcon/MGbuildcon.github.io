@@ -1,1574 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | MG Buildcon Pvt Ltd - Trusted Construction Company in Bangalore</title>
-    <meta name="description" content="Learn about MG Buildcon Pvt Ltd - a leading construction company in Bangalore since 2025. Discover our story, vision, team, and commitment to excellence in residential and commercial construction.">
-    <meta name="keywords" content="construction company Bangalore, MG Buildcon, building contractors Bangalore, residential construction Karnataka, commercial builders India, about MG Buildcon">
-    <meta name="author" content="MG Buildcon Pvt Ltd">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* Reset and Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-            overflow-x: hidden;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: #0056b3;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            text-align: center;
-        }
-        
-        .btn:hover {
-            background-color: #003d82;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
-        }
-        
-        /* Header Styles */
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-        
-        header.scrolled {
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-            padding: 10px 0;
-        }
-        
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-            position: relative;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        /* Updated logo-icon to use image instead of icon */
-        .logo-icon-img {
-            height: 45px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-        }
-        
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .logo h1 {
-            font-size: 1.6rem;
-            color: #0056b3;
-            font-weight: 700;
-            margin: 0;
-            line-height: 1.2;
-        }
-        
-        .logo h1 span {
-            color: #ff6b00;
-        }
-        
-        .logo p {
-            font-size: 0.7rem;
-            color: #666;
-            margin: 0;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            align-items: center;
-        }
-        
-        .nav-links li {
-            margin-left: 25px;
-            position: relative;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-        
-        .nav-links a:hover {
-            color: #0056b3;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            background: #0056b3;
-            bottom: -5px;
-            left: 0;
-            transition: width 0.3s ease;
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        .nav-links .active {
-            color: #0056b3;
-        }
-        
-        .nav-links .active::after {
-            width: 100%;
-        }
-        
-        /* Dropdown Styles */
-        .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background-color: #fff;
-            width: 200px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-radius: 5px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-            z-index: 100;
-            list-style: none;
-            padding: 10px 0;
-        }
-        
-        .dropdown:hover .dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        
-        .dropdown-menu li {
-            margin: 0;
-            padding: 0;
-        }
-        
-        .dropdown-menu a {
-            display: block;
-            padding: 10px 20px;
-            color: #555;
-            transition: all 0.3s ease;
-        }
-        
-        .dropdown-menu a:hover {
-            background-color: #f5f8ff;
-            color: #0056b3;
-            padding-left: 25px;
-        }
-        
-        /* About Hero Section */
-        .about-hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
-            height: 70vh;
-            min-height: 500px;
-            display: flex;
-            align-items: center;
-            color: white;
-            padding-top: 80px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .about-hero-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-        
-        .about-hero-text {
-            flex: 1;
-            padding: 40px;
-            max-width: 600px;
-            opacity: 0;
-            transform: translateX(-50px);
-            animation: fadeInLeft 1s ease-out forwards;
-        }
-        
-        .about-hero-image {
-            flex: 1;
-            opacity: 0;
-            transform: translateX(50px);
-            animation: fadeInRight 1s ease-out forwards;
-            padding: 40px;
-            text-align: center;
-        }
-        
-        .about-hero-image img {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        .about-hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
-            font-weight: 800;
-        }
-        
-        .about-hero h1 span {
-            color: #ff6b00;
-        }
-        
-        .about-hero p {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        
-        /* Stats Section */
-        .stats-section {
-            padding: 80px 0;
-            background-color: #f5f7fa;
-        }
-        
-        .stats-container {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 30px;
-        }
-        
-        .stat-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-            flex: 1;
-            min-width: 250px;
-            max-width: 300px;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .stat-number {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: #0056b3;
-            margin-bottom: 10px;
-            line-height: 1;
-        }
-        
-        .stat-number span {
-            display: inline-block;
-        }
-        
-        .stat-label {
-            font-size: 1.2rem;
-            color: #666;
-            font-weight: 600;
-        }
-        
-        /* About Content Section */
-        .about-content {
-            padding: 80px 0;
-        }
-        
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 50px;
-            align-items: center;
-        }
-        
-        .about-image {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .about-image img {
-            width: 100%;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-        
-        .about-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        .about-text h2 {
-            font-size: 2.5rem;
-            color: #0056b3;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        
-        .about-text h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 80px;
-            height: 3px;
-            background-color: #ff6b00;
-        }
-        
-        .about-text p {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-        
-        /* Team Section */
-        .team-section {
-            padding: 80px 0;
-            background-color: #f5f7fa;
-            text-align: center;
-        }
-        
-        .team-section h2 {
-            font-size: 2.5rem;
-            color: #0056b3;
-            margin-bottom: 50px;
-            position: relative;
-            display: inline-block;
-        }
-        
-        .team-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background-color: #ff6b00;
-        }
-        
-        .team-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            margin-top: 50px;
-        }
-        
-        /* Team Card Styles */
-        .team-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-            max-width: 300px;
-            width: 100%;
-        }
-        
-        .team-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-        
-        .team-image {
-            height: 300px;
-            overflow: hidden;
-        }
-        
-        .team-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        
-        .team-card:hover .team-image img {
-            transform: scale(1.1);
-        }
-        
-        .team-info {
-            padding: 25px;
-        }
-        
-        .team-info h3 {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-            color: #0056b3;
-        }
-        
-        .team-info p {
-            color: #ff6b00;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-        
-        .team-info .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-        
-        .team-info .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 35px;
-            height: 35px;
-            background-color: #f0f0f0;
-            color: #0056b3;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-        
-        .team-info .social-links a:hover {
-            background-color: #0056b3;
-            color: white;
-            transform: translateY(-3px);
-        }
-        
-        /* Vision & Mission Section */
-        .vision-mission-section {
-            padding: 80px 0;
-            background-color: #fff;
-            text-align: center;
-        }
-        
-        .vision-mission-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin-top: 50px;
-        }
-        
-        .vision-card, .mission-card {
-            background-color: #f9f9f9;
-            border-radius: 10px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-        
-        .vision-card:hover, .mission-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .vision-icon, .mission-icon {
-            width: 80px;
-            height: 80px;
-            background-color: #0056b3;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            color: white;
-            font-size: 2rem;
-        }
-        
-        .mission-icon {
-            background-color: #ff6b00;
-        }
-        
-        .vision-card h3, .mission-card h3 {
-            font-size: 1.8rem;
-            color: #0056b3;
-            margin-bottom: 20px;
-        }
-        
-        .mission-card h3 {
-            color: #ff6b00;
-        }
-        
-        .vision-card p, .mission-card p {
-            font-size: 1.1rem;
-            color: #555;
-            line-height: 1.8;
-        }
-        
-        /* Why Choose Us Section */
-        .why-choose-section {
-            padding: 80px 0;
-            background-color: #f5f7fa;
-        }
-        
-        .why-choose-section h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            color: #0056b3;
-            margin-bottom: 20px;
-        }
-        
-        .why-choose-section p.subtitle {
-            text-align: center;
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 50px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .why-choose-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        
-        .why-choose-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-        
-        .why-choose-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .why-choose-icon {
-            width: 80px;
-            height: 80px;
-            background-color: #0056b3;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            color: white;
-            font-size: 2rem;
-        }
-        
-        .why-choose-card h3 {
-            font-size: 1.5rem;
-            color: #0056b3;
-            margin-bottom: 15px;
-        }
-        
-        .why-choose-card p {
-            font-size: 1rem;
-            color: #555;
-            line-height: 1.6;
-        }
-        
-        /* Experience Section */
-        .experience-section {
-            padding: 80px 0;
-            background-color: #fff;
-        }
-        
-        .experience-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 50px;
-            align-items: center;
-        }
-        
-        .experience-text h2 {
-            font-size: 2.5rem;
-            color: #0056b3;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        
-        .experience-text h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 80px;
-            height: 3px;
-            background-color: #ff6b00;
-        }
-        
-        .experience-text p {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-        
-        .experience-image {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .experience-image img {
-            width: 100%;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-        
-        .experience-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        /* Quotes Slider Section */
-        .quotes-slider-section {
-            padding: 80px 0;
-            background-color: #f5f7fa;
-            text-align: center;
-        }
-
-        .quotes-slider-container {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-            height: 200px;
-        }
-
-        .quotes-slider {
-            display: flex;
-            transition: transform 0.8s ease-in-out;
-            height: 100%;
-        }
-
-        .quote-slide {
-            min-width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .quote-text {
-            font-size: 1.8rem;
-            color: #0056b3;
-            font-weight: 500;
-            margin-bottom: 20px;
-            line-height: 1.4;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease;
-        }
-
-        .quote-slide.active .quote-text {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .quote-icon {
-            font-size: 2.5rem;
-            color: #ff6b00;
-            margin-bottom: 20px;
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.8s ease;
-        }
-
-        .quote-slide.active .quote-icon {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .slider-controls {
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .slider-dot {
-            width: 12px;
-            height: 12px;
-            background-color: #ccc;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .slider-dot.active {
-            background-color: #0056b3;
-            transform: scale(1.2);
-        }
-
-        /* What Sets Us Apart Section */
-         .sets-apart-section {
-            padding: 80px 0;
-            background-color: #fff;
-            text-align: center;
-        }
-
-        .sets-apart-section h2 {
-            font-size: 2.5rem;
-            color: #0056b3;
-            margin-bottom: 15px;
-        }
-
-        .sets-apart-section p.subtitle {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 50px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .feature-card {
-            background-color: #f9f9f9;
-            border-radius: 10px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            background-color: #0056b3;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            color: white;
-            font-size: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover .feature-icon {
-            background-color: #ff6b00;
-            transform: rotate(15deg) scale(1.1);
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            color: #0056b3;
-            margin-bottom: 15px;
-        }
-
-        .feature-card p {
-            font-size: 1rem;
-            color: #555;
-            line-height: 1.6;
-        }
-
-        /* Footer Styles */
-        footer {
-            background-color: #222;
-            color: #fff;
-            padding: 60px 0 20px;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-        
-        .footer-column h3 {
-            color: #ff6b00;
-            margin-bottom: 20px;
-            font-size: 1.3rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 50px;
-            height: 2px;
-            background-color: #0056b3;
-        }
-        
-        .footer-column p {
-            margin-bottom: 15px;
-            color: #bbb;
-        }
-        
-        .footer-links {
-            list-style: none;
-        }
-        
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-links a {
-            color: #bbb;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        
-        .footer-links a:hover {
-            color: #ff6b00;
-            padding-left: 5px;
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: #333;
-            color: #fff;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-        
-        .social-links a:hover {
-            background-color: #0056b3;
-            transform: translateY(-3px);
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-            color: #bbb;
-            font-size: 0.9rem;
-        }
-        
-        /* Animations */
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-           50% {
-                transform: scale(1.1);
-            }
-            100% {
-                transform: scale(1);
-            }
-        }
-        
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        
-        @keyframes countUp {
-            from {
-                transform: translateY(20px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        
-        /* Mobile Menu Styles */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-        }
-        
-        /* Responsive Styles */
-        @media (max-width: 1200px) {
-            .container {
-                padding: 0 30px;
-            }
-        }
-        
-        @media (max-width: 992px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                width: 80%;
-                height: calc(100vh - 80px);
-                background-color: #fff;
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 30px;
-                transition: all 0.5s ease;
-                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
-            }
-            
-            .nav-links.active {
-                left: 0;
-            }
-            
-            .nav-links li {
-                margin: 15px 0;
-                width: 100%;
-            }
-            
-            .nav-links a {
-                font-size: 1.1rem;
-            }
-            
-            .dropdown-menu {
-                position: static;
-                width: 100%;
-                box-shadow: none;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                display: none;
-                padding-left: 20px;
-            }
-            
-            .dropdown.active .dropdown-menu {
-                display: block;
-            }
-            
-            .hamburger {
-                display: block;
-            }
-            
-            .about-hero {
-                height: auto;
-                padding: 100px 0;
-            }
-            
-            .about-hero-content {
-                flex-direction: column;
-            }
-            
-            .about-hero-text, .about-hero-image {
-                padding: 20px;
-                max-width: 100%;
-            }
-            
-            .about-hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .section-title h2 {
-                font-size: 2rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .about-hero {
-                padding-top: 70px;
-            }
-            
-            .about-hero h1 {
-                font-size: 2rem;
-            }
-            
-            .stat-card {
-                min-width: 200px;
-            }
-            
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .container {
-                padding: 0 15px;
-            }
-            
-            .about-hero h1 {
-                font-size: 1.8rem;
-            }
-            
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.9rem;
-            }
-            
-            .stat-card {
-                min-width: 100%;
-            }
-            
-            .logo h1 {
-                font-size: 1.3rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About MG Buildcon Pvt Ltd | Turnkey Builders in Jayanagar, Bengaluru</title>
+  <meta name="description" content="Founded by Kushal Gowda K M in Jayanagar, Bengaluru, MG Buildcon Pvt Ltd delivers zero-subcontractor residential & commercial buildings with 154+ quality checks.">
+  <!-- MG Buildcon SEO & Schema -->
+  <meta name="keywords" content="About MG Buildcon, Kushal Gowda K M, Jeevan K S, construction company Jayanagar Bengaluru">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mgbuildcon.in/about.html">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MG Buildcon Pvt Ltd">
+  <meta property="og:title" content="About MG Buildcon Pvt Ltd | Turnkey Builders in Jayanagar, Bengaluru">
+  <meta property="og:description" content="Founded by Kushal Gowda K M in Jayanagar, Bengaluru, MG Buildcon Pvt Ltd delivers zero-subcontractor residential & commercial buildings with 154+ quality checks.">
+  <meta property="og:url" content="https://mgbuildcon.in/about.html">
+  <meta property="og:image" content="https://mgbuildcon.in/images/generated/hero-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About MG Buildcon Pvt Ltd | Turnkey Builders in Jayanagar, Bengaluru">
+  <meta name="twitter:description" content="Founded by Kushal Gowda K M in Jayanagar, Bengaluru, MG Buildcon Pvt Ltd delivers zero-subcontractor residential & commercial buildings with 154+ quality checks.">
+  <meta name="twitter:image" content="https://mgbuildcon.in/images/generated/hero-home.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mgbuildcon.in/"}, {"@type": "ListItem", "position": 2, "name": "About Us", "item": "https://mgbuildcon.in/about.html"}]}</script>
+  <!-- /MG Buildcon SEO & Schema -->
+  <link rel="icon" type="image/png" href="images/IMG-20250508-WA0002.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=20261219">
+  <link rel="stylesheet" href="css/pages.css?v=20261219">
+  <!-- Google tag (gtag.js) - MG Buildcon GA4 (G-DYK1NRLFQZ) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYK1NRLFQZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DYK1NRLFQZ', { send_page_view: false });
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T5B2C3K4');</script>
+  <!-- End Google Tag Manager -->
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <div class="logo">
-                    <!-- Replaced the icon with actual logo image (base64 encoded placeholder logo with building silhouette) -->
-                    <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon Logo" class="logo-icon-img">
-                    <div class="logo-text">
-                        <h1><span>MG</span> Buildcon Pvt Ltd</h1>
-                        <p>Building Dreams Since 2025</p>
-                    </div>
-                </div>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li class="dropdown">
-                        <a href="project.html">Projects <i class="fas fa-chevron-down"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="project.html">Residential</a></li>
-                            <li><a href="project.html">Commercial</a></li>
-                            <li><a href="project.html">Industrial</a></li>
-                        </ul>
-                    </li>
-                    <li class="dropdown">
-                        <a href="construction.html">Services <i class="fas fa-chevron-down"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="construction.html">Construction Services</a></li>
-                            <li><a href="construction.html">Architectural Design</a></li>
-                            <li><a href="construction.html">Interior Design</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="about.html" class="active">About Us</a></li>
-                    <li><a href="careers.html">Careers</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
-                    <li><a href="calculator.html" class="btn calculator-btn">Cost Calculator</a></li>
-                </ul>
-                <div class="hamburger">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5B2C3K4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon Pvt Ltd Logo">
+          <div class="brand-wordmark">
+            <strong><span>MG</span> Buildcon</strong>
+            <small>Turnkey Home Builders • Bengaluru</small>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item dropdown">
+            <a href="construction.html" class="nav-link">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="designer.html"><i class="fas fa-cubes"></i> 3D Building Studio</a></li>
+              <li><a href="construction.html"><i class="fas fa-hard-hat"></i> Turnkey Construction</a></li>
+              <li><a href="archii.html"><i class="fas fa-drafting-compass"></i> Architectural Design</a></li>
+              <li><a href="interior.html"><i class="fas fa-couch"></i> Interior Design</a></li>
+              <li><a href="packages.html"><i class="fas fa-layer-group"></i> Design Packages</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="designer.html" class="nav-link nav-designer-link"><i class="fas fa-cubes"></i> 3D Designer</a></li>
+          <li class="nav-item"><a href="project.html" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="index.html#packages" class="nav-link">Packages</a></li>
+          <li class="nav-item"><a href="calculator.html" class="nav-link">Cost Calculator</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link active">About Us</a></li>
+          <li class="nav-item"><a href="careers.html" class="nav-link">Careers</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="tel:+919880166879" class="nav-phone"><i class="fas fa-phone-alt"></i> +91 98801 66879</a>
+          <button type="button" class="btn btn-primary nav-cta" data-open-quote>Get Free Quote</button>
+          <button type="button" class="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
         </div>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <!-- About Hero Section -->
-    <section class="about-hero">
-        <div class="container">
-            <div class="about-hero-content">
-                <div class="about-hero-text">
-                    <h1>Building <span>Excellence</span> Since 2025</h1>
-                    <p>At MG Buildcon, we don't just construct buildings - we create landmarks that stand the test of time. Our commitment to quality, innovation, and customer satisfaction has made us a trusted name in the construction industry in Bangalore and across Karnataka.</p>
-                    <a href="project.html" class="btn">View Our Projects</a>
-                </div>
-                <div class="about-hero-image">
-                    <!-- Image will be added via CSS background -->
-                </div>
-            </div>
+  <section class="page-hero" style="background-image: url('images/build - 6.jpg');">
+    <div class="container">
+      <span class="breadcrumb-pill"><i class="fas fa-building"></i> About MG Buildcon</span>
+      <h1>Building Homes With <span>Integrity &amp; Precision</span></h1>
+      <p>Headquartered in Jayanagar 4th Block, Bengaluru — redefining residential and commercial construction across Karnataka.</p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="split-grid">
+        <div class="split-media">
+          <img src="images/generated/hero-home.jpg" alt="MG Buildcon Architectural Delivery">
         </div>
-    </section>
-
-    <!-- Stats Section - UPDATED NUMBERS (10+ Homes, 15+ Clients, 5+ Years, 5+ Awards) -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-container">
-                <div class="stat-card">
-                    <div class="stat-number">
-                        <span class="stat-value" data-target="10">10</span>+
-                    </div>
-                    <div class="stat-label">Home Crafted</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">
-                        <span class="stat-value" data-target="15">15</span>+
-                    </div>
-                    <div class="stat-label">Clients Satisfied</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">
-                        <span class="stat-value" data-target="5">5</span>+
-                    </div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">
-                        <span class="stat-value" data-target="5">5</span>+
-                    </div>
-                    <div class="stat-label">Awards Won</div>
-                </div>
-            </div>
+        <div>
+          <span class="section-eyebrow">Who We Are</span>
+          <h2 style="font-size:2.1rem;margin-bottom:14px;">Founded on Craftsmanship &amp; Zero Compromise</h2>
+          <p style="margin-bottom:14px;">Founded in 2025 by <strong>Mr. Kushal Gowda K M</strong>, MG Buildcon Pvt Ltd was created to solve the biggest frustration homeowners face in Bengaluru: unpredictable contractor pricing, substandard materials, and missed handover dates.</p>
+          <p style="margin-bottom:20px;">From modern independent homes in JP Nagar and Anjanapura to multi-floor commercial complexes like MG Towers in Channapatna, our in-house engineering teams manage every stage with 154+ documented quality checks.</p>
+          <div class="authority-stats-grid">
+            <div class="authority-stat-card"><strong>154+</strong><span>Quality Checkpoints</span></div>
+            <div class="authority-stat-card"><strong>0%</strong><span>Subcontracting</span></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- About Content Section - Who We Are -->
-    <section class="about-content">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="MG Buildcon team working on construction site in Bangalore">
-                </div>
-                <div class="about-text">
-                    <h2>Who We Are</h2>
-                    <p>Founded in 2025, MG Buildcon Pvt Ltd began as a small construction firm with big dreams in Bangalore, Karnataka. What started as a modest operation with just a handful of employees has grown into one of the most respected construction companies in the region.</p>
-                    <p>Our founder, Mr. Kushal Gowda K M, envisioned a company that would redefine construction standards through innovation, integrity, and impeccable craftsmanship. Today, we continue to uphold these values in every project we undertake across residential and commercial sectors.</p>
-                    <p>From residential complexes to commercial landmarks, each MG Buildcon project reflects our unwavering commitment to quality and our passion for creating spaces that inspire. As a leading construction company in Bangalore, we specialize in both residential and commercial construction with a focus on sustainable building practices.</p>
-                    <a href="#team" class="btn">Meet Our Team</a>
-                </div>
-            </div>
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Vision &amp; Mission</span>
+        <h2>Principles That Guide Every Brick</h2>
+      </div>
+      <div class="cards-grid-2">
+        <article class="info-card">
+          <div class="info-card-icon"><i class="fas fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>To be the most trusted residential and commercial construction partner in Bengaluru and Karnataka, where architectural clarity, structural safety, and transparent pricing converge to build generational landmarks.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-card-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To execute every home with passion, honesty, and engineering discipline—combining certified Grade-A materials, dedicated in-house teams, and thoughtful 3D designs that bring joy on handover day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Leadership</span>
+        <h2>Meet Our Leadership Team</h2>
+        <p>Driven by hands-on civil leadership and transparent client communication.</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card-v2">
+          <div class="team-photo">
+            <img src="images/about-1.jpg" alt="Kushal Gowda K M — Founder & CEO of MG Buildcon">
+          </div>
+          <div class="team-meta">
+            <h3>Kushal Gowda K M</h3>
+            <div class="team-role">Founder &amp; CEO</div>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Leading project strategy, structural quality standards, and client delivery across Bengaluru and Karnataka.</p>
+          </div>
+        </article>
+
+        <article class="team-card-v2">
+          <div class="team-photo">
+            <img src="Images 1/Profile.jpg" alt="Jeevan KS — Digital Marketing Head & Website Developer at MG Buildcon">
+          </div>
+          <div class="team-meta">
+            <h3>Jeevan KS</h3>
+            <div class="team-role">Digital Marketing Head &amp; Website Developer</div>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Driving digital brand strategy, website development, and homeowner outreach across Bengaluru.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon Pvt Ltd">
+          <p>Turnkey residential &amp; commercial construction company in Bengaluru delivering architectural excellence, transparent pricing, and 154-point quality assurance.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/mgbuildcon2025?bqrl=MTdvMWRrc2thNTRobA==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/919880166879" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
         </div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section class="why-choose-section">
-        <div class="container">
-            <h2>Why Choose MG Buildcon?</h2>
-            <p class="subtitle">Experience the difference with Bangalore's trusted construction partner</p>
-            
-            <div class="why-choose-grid">
-                <div class="why-choose-card">
-                    <div class="why-choose-icon">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <h3>Quality Assurance</h3>
-                    <p>We perform 154 quality checks throughout your project, ensuring excellence from foundation to finishing. Our rigorous quality control process sets us apart as a premier construction company in Bangalore.</p>
-                </div>
-                
-                <div class="why-choose-card">
-                    <div class="why-choose-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <h3>Local Expertise</h3>
-                    <p>With extensive experience in Bangalore and Karnataka construction markets, we understand local regulations, climate considerations, and architectural preferences unique to the region.</p>
-                </div>
-                
-                <div class="why-choose-card">
-                    <div class="why-choose-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Trusted Partnership</h3>
-                    <p>We believe in transparent communication and building lasting relationships. As your construction partner in Bangalore, we keep you informed at every stage of your project.</p>
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="project.html">Our Projects</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Experience in Bangalore Section -->
-    <section class="experience-section">
-        <div class="container">
-            <div class="experience-content">
-                <div class="experience-text">
-                    <h2>Our Experience in Bangalore</h2>
-                    <p>As a leading construction company based in Jayanagar, Bangalore, MG Buildcon has deep roots in Karnataka's construction industry. We understand the unique challenges and opportunities of building in this dynamic city.</p>
-                    <p>Our portfolio includes residential projects across South Bangalore, commercial spaces in key business districts, and innovative construction solutions tailored to Bangalore's growing infrastructure needs.</p>
-                    <p>We navigate Bangalore's building regulations, zoning laws, and environmental considerations with expertise, ensuring your project proceeds smoothly from planning to completion.</p>
-                    <a href="construction.html" class="btn">Explore Our Services</a>
-                </div>
-                <div class="experience-image">
-                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="MG Buildcon construction project in Bangalore">
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="construction.html">Turnkey Construction</a></li>
+            <li><a href="archii.html">Architectural Design</a></li>
+            <li><a href="interior.html">Interior Design</a></li>
+            <li><a href="packages.html">Design Packages</a></li>
+            <li><a href="calculator.html">Cost Calculator</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Team Section -->
-    <section class="team-section" id="team">
-        <div class="container">
-            <h2>Our Leadership Team</h2>
-            <div class="team-container">
-                <!-- Founder -->
-                <div class="team-card">
-                    <div class="team-image">
-                        <img src="images/about-1.jpg" alt="Kushal Gowda K M - Founder & CEO of MG Buildcon Bangalore">
-                    </div>
-                    <div class="team-info">
-                        <h3>Kushal Gowda K M</h3>
-                        <p>Founder & CEO</p>
-                        <div class="social-links">
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="#"><i class="fas fa-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Digital Marketing Head -->
-                <div class="team-card">
-                    <div class="team-image">
-                        <img src="Images 1/Profile.jpg" alt="Jeevan KS - Digital Marketing Head at MG Buildcon">
-                    </div>
-                    <div class="team-info">
-                        <h3>Jeevan KS</h3>
-                        <p>Digital Marketing Head</p>
-                        <div class="social-links">
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="#"><i class="fas fa-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Bengaluru HQ</h4>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>No. 96/127, 1st Floor, 7th Main Road, 4th Block Jayanagar, Bengaluru - 560011</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+919880166879">+91 98801 66879</a></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:mgbuildcon2025@gmail.com">mgbuildcon2025@gmail.com</a></div>
         </div>
-    </section>
-       
-    <!-- Vision & Mission Section -->
-    <section class="vision-mission-section">
-        <div class="container">
-            <div class="section-title" style="text-align: center;">
-                <h2 style="font-size: 2.8rem; color: #0056b3;">Our Vision & Mission</h2>
-                <p style="font-size: 1.3rem; color: #0056b3;">Guiding principles that drive our company forward</p>
-            </div>
-            
-            <div class="vision-mission-grid">
-                <div class="vision-card">
-                    <div class="vision-icon">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <h3>Our Vision</h3>
-                    <p>To be the heartbeat of India's homes, the most trusted construction company in Bangalore, where excellence and unwavering values converge to create lasting landmarks.</p>
-                </div>
-                
-                <div class="mission-card">
-                    <div class="mission-icon">
-                        <i class="fas fa-bullseye"></i>
-                    </div>
-                    <h3>Our Mission</h3>
-                    <p>With passion and honesty, we engage in the art of construction. We aspire to collaborate with visionary clients, authentic vendors, and top-tier professionals, delivering homes marked by thoughtful planning, unique designs, and efficient operations—all while ensuring smiles on our clients' faces across Karnataka.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MG Buildcon Pvt Ltd. All Rights Reserved.</span>
+        <span>Designed by <strong>Jeevan K S</strong></span>
+      </div>
+    </div>
+  </footer>
 
-    <!-- Quotes Slider Section -->
-    <section class="quotes-slider-section">
-        <div class="container">
-            <div class="section-title" style="text-align: center;">
-                <h2 style="font-size: 2.8rem; color: #0056b3;">Our Philosophy</h2>
-                <p style="font-size: 1.3rem; color: #0056b3;">Core principles that guide our work</p>
-            </div>
-            <div class="quotes-slider-container">
-                <div class="quotes-slider">
-                    <div class="quote-slide active">
-                        <div class="quote-icon">
-                            <i class="fas fa-seedling"></i>
-                        </div>
-                        <p class="quote-text">Every great thing starts from the ground up.</p>
-                    </div>
-                    <div class="quote-slide">
-                        <div class="quote-icon">
-                            <i class="fas fa-tree"></i>
-                        </div>
-                        <p class="quote-text">Strong roots create lasting success.</p>
-                    </div>
-                    <div class="quote-slide">
-                        <div class="quote-icon">
-                            <i class="fas fa-chess"></i>
-                        </div>
-                        <p class="quote-text">Plan with vision, build with purpose.</p>
-                    </div>
-                    <div class="quote-slide">
-                        <div class="quote-icon">
-                            <i class="fas fa-stairs"></i>
-                        </div>
-                        <p class="quote-text">Progress comes step by step.</p>
-                    </div>
-                    <div class="quote-slide">
-                        <div class="quote-icon">
-                            <i class="fas fa-hands-helping"></i>
-                        </div>
-                        <p class="quote-text">Support each other, rise higher.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="slider-controls">
-                <span class="slider-dot active" data-index="0"></span>
-                <span class="slider-dot" data-index="1"></span>
-                <span class="slider-dot" data-index="2"></span>
-                <span class="slider-dot" data-index="3"></span>
-                <span class="slider-dot" data-index="4"></span>
-            </div>
-        </div>
-    </section>
+  <button type="button" class="sticky-quote-tab" data-open-quote>Get Quote</button>
+  <div class="floating-social-stack">
+    <a href="https://www.instagram.com/mgbuildcon2025?bqrl=MTdvMWRrc2thNTRobA==" class="instagram-float" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span>Follow us on Instagram</span></a>
+    <a href="https://wa.me/919880166879" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>Chat on WhatsApp</span></a>
+  </div>
 
-    <!-- What Sets Us Apart Section -->
-    <section class="sets-apart-section">
-        <div class="container">
-            <h2>What Sets Us Apart</h2>
-            <p class="subtitle">Anticipate More with MG Buildcon's Touch!</p>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3>Around-the-Clock Customer Care</h3>
-                    <p>Rest easy with our 12/7 support, ensuring you're heard whenever you need us. As your trusted construction partner in Bangalore, we're always available.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-people-carry"></i>
-                    </div>
-                    <h3>No Subcontractors, Just MG Buildcon</h3>
-                    <p>From concept to completion, your project is handled with our in-house expertise. We maintain complete control over quality and timelines.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-tag"></i>
-                    </div>
-                    <h3>Right Pricing, Every Time</h3>
-                    <p>Tailoring high-value projects to your budget, without unexpected costs – that's the MG Buildcon promise. Transparent pricing for all construction services in Bangalore.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-clipboard-check"></i>
-                    </div>
-                    <h3>Meticulous Examination</h3>
-                    <p>We perform 154 quality checks throughout your project, ensuring excellence from start to finish. Our attention to detail distinguishes us as a premium construction company.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div><h3>Get Your Instant Construction Quote</h3><p>Speak with our Bengaluru civil engineers within 2 hours</p></div>
+        <button type="button" class="modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="modalQuoteForm">
+          <div class="quote-form-grid">
+            <div class="form-field full"><label>Full Name <span>*</span></label><input type="text" name="name" class="form-input" required></div>
+            <div class="form-field"><label>Mobile Number <span>*</span></label><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" name="phone" class="form-input" required></div></div>
+            <div class="form-field"><label>Plot Location <span>*</span></label><input type="text" name="location" class="form-input" required></div>
+            <div class="form-field"><label>Plot Size (sq.ft.) <span>*</span></label><input type="text" name="plotSize" class="form-input" required></div>
+            <div class="form-field"><label>Package</label><select id="modalPackage" name="package" class="form-input"><option value="Standard Package (₹1,999/sq.ft.)">Standard (₹1,999/sq.ft.)</option><option value="Premium Package (₹2,249/sq.ft.)" selected>Premium (₹2,249/sq.ft.)</option><option value="Luxury Package (₹2,699/sq.ft.)">Luxury (₹2,699/sq.ft.)</option><option value="Ultra Luxury Package (₹3,499/sq.ft.)">Ultra Luxury (₹3,499/sq.ft.)</option></select></div>
+            <div class="form-field full"><button type="submit" class="btn btn-whatsapp form-submit-btn"><i class="fab fa-whatsapp"></i> Send Quote on WhatsApp</button></div>
+          </div>
+          <div id="modalFormStatus" class="form-status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
 
-    <!-- Footer Section -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <div class="logo">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230056b3'/%3E%3Cpolygon points='20,80 40,50 60,50 80,80' fill='%23ffffff'/%3E%3Crect x='40' y='60' width='20' height='20' fill='%23ff6b00'/%3E%3Crect x='25' y='70' width='10' height='10' fill='%23ffffff'/%3E%3Crect x='65' y='70' width='10' height='10' fill='%23ffffff'/%3E%3C/svg%3E" alt="MG Buildcon Logo" class="logo-icon-img">
-                        <div class="logo-text">
-                            <h1 style="color: white;"><span style="color: #ff6b00;">MG</span> Buildcon Pvt Ltd</h1>
-                            <p style="color: #bbb;">Building Dreams Since 2025</p>
-                        </div>
-                    </div>
-                    <p>We are committed to delivering exceptional construction services with quality craftsmanship and innovative designs that stand the test of time. As a leading construction company in Bangalore, we serve residential and commercial clients across Karnataka.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html" class="active">About Us</a></li>
-                        <li><a href="construction.html">Services</a></li>
-                        <li><a href="project.html">Projects</a></li>
-                        <li><a href="#">Testimonials</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Our Services</h3>
-                    <ul class="footer-links">
-                        <li><a href="construction.html">Residential Construction</a></li>
-                        <li><a href="construction.html">Commercial Construction</a></li>
-                        <li><a href="construction.html">Interior Design</a></li>
-                        <li><a href="construction.html">Architectural Services</a></li>
-                        <li><a href="construction.html">Renovation</a></li>
-                        <li><a href="construction.html">Project Management</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Info</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> No. 96/127, 1st floor, 7th Main Road,
-                        4th Block Jayanagar, Bangalore - 560011, Karnataka, India</p>
-                    <p><i class="fas fa-phone"></i> +91 9880166879</p>
-                    <p><i class="fas fa-envelope"></i> mgbuildcon2025@gmail.com</p>
-                    <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 MG Buildcon Pvt Ltd. All Rights Reserved. | Designed by JRS Creative Studio</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            header.classList.toggle('scrolled', window.scrollY > 50);
-        });
-        
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        const dropdowns = document.querySelectorAll('.dropdown');
-        
-        hamburger.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
-        });
-        
-        // Dropdown toggle for mobile
-        dropdowns.forEach(dropdown => {
-            const link = dropdown.querySelector('a');
-            link.addEventListener('click', function(e) {
-                if (window.innerWidth <= 992) {
-                    e.preventDefault();
-                    dropdown.classList.toggle('active');
-                }
-            });
-        });
-        
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 992) {
-                if (!e.target.closest('.navbar') && navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                    dropdowns.forEach(dropdown => {
-                        dropdown.classList.remove('active');
-                    });
-                }
-            }
-        });
-
-        // Number animation for stats - UPDATED to match new values (10, 15, 5, 5)
-        function animateValue(element, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const currentValue = Math.floor(progress * (end - start) + start);
-                element.textContent = currentValue;
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            };
-            window.requestAnimationFrame(step);
-        }
-
-        // Intersection Observer for stats
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const statValues = document.querySelectorAll('.stat-value');
-                    statValues.forEach(stat => {
-                        const target = parseInt(stat.getAttribute('data-target'), 10);
-                        animateValue(stat, 0, target, 2000);
-                    });
-                    statsObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        const statsSection = document.querySelector('.stats-section');
-        if (statsSection) {
-            statsObserver.observe(statsSection);
-        }
-
-        // Quotes Slider Functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const slider = document.querySelector('.quotes-slider');
-            const slides = document.querySelectorAll('.quote-slide');
-            const dots = document.querySelectorAll('.slider-dot');
-            let currentIndex = 0;
-            const slideCount = slides.length;
-            let slideInterval;
-
-            function goToSlide(index) {
-                if (!slider) return;
-                slider.style.transform = `translateX(-${index * 100}%)`;
-                slides.forEach((slide, i) => {
-                    slide.classList.toggle('active', i === index);
-                });
-                dots.forEach((dot, i) => {
-                    dot.classList.toggle('active', i === index);
-                });
-                currentIndex = index;
-            }
-
-            function nextSlide() {
-                const newIndex = (currentIndex + 1) % slideCount;
-                goToSlide(newIndex);
-            }
-
-            if (dots.length) {
-                dots.forEach(dot => {
-                    dot.addEventListener('click', function() {
-                        const index = parseInt(this.getAttribute('data-index'), 10);
-                        goToSlide(index);
-                        resetInterval();
-                    });
-                });
-            }
-
-            function startInterval() {
-                if (slideInterval) clearInterval(slideInterval);
-                slideInterval = setInterval(nextSlide, 2000);
-            }
-
-            function resetInterval() {
-                clearInterval(slideInterval);
-                startInterval();
-            }
-
-            startInterval();
-        });
-    </script>
+  <script src="js/analytics.js?v=20261219"></script>
+  <script src="js/main.js?v=20261219"></script>
+  <script src="js/forms.js?v=20261219"></script>
 </body>
 </html>

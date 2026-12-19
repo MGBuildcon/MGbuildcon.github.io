@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Building & Interior Design Studio | MG Buildcon Bengaluru</title>
+  <meta name="description" content="Design your dream house, villa, duplex, commercial or industrial building in interactive 2D & 3D directly on MG Buildcon. Configure plot size, rooms, interiors, exteriors, cost estimate & download PDF/ZIP.">
+  <!-- MG Buildcon SEO & Schema -->
+  <meta name="keywords" content="3D building designer bangalore, online floor plan creator india, 3D house design tool, MG Buildcon 3D studio, home construction planner bengaluru">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mgbuildcon.in/designer.html">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MG Buildcon Pvt Ltd">
+  <meta property="og:title" content="3D Building & Interior Design Studio | MG Buildcon Bengaluru">
+  <meta property="og:description" content="Design your dream house, villa, duplex, commercial or industrial building in interactive 2D & 3D directly on MG Buildcon. Configure plot size, rooms, interiors, exteriors, cost estimate & download PDF/ZIP.">
+  <meta property="og:url" content="https://mgbuildcon.in/designer.html">
+  <meta property="og:image" content="https://mgbuildcon.in/images/generated/hero-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D Building & Interior Design Studio | MG Buildcon Bengaluru">
+  <meta name="twitter:description" content="Design your dream house, villa, duplex, commercial or industrial building in interactive 2D & 3D directly on MG Buildcon. Configure plot size, rooms, interiors, exteriors, cost estimate & download PDF/ZIP.">
+  <meta name="twitter:image" content="https://mgbuildcon.in/images/generated/hero-home.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mgbuildcon.in/"}, {"@type": "ListItem", "position": 2, "name": "3D Designer Studio", "item": "https://mgbuildcon.in/designer.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Designer Studio", "url": "https://mgbuildcon.in/designer.html", "applicationCategory": "DesignApplication", "operatingSystem": "All", "provider": {"@type": "HomeAndConstructionBusiness", "name": "MG Buildcon Pvt Ltd", "url": "https://mgbuildcon.in/"}}</script>
+  <!-- /MG Buildcon SEO & Schema -->
+  <link rel="icon" type="image/png" href="images/IMG-20250508-WA0002.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/studio.css?v=20261219">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYK1NRLFQZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DYK1NRLFQZ', { send_page_view: false });
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T5B2C3K4');</script>
+
+  <!-- Three.js Global Build (Works both locally via file:// and on https://mgbuildcon.in) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
+
+  <!-- Frontend Libraries: Konva, jsPDF, html2canvas, JSZip -->
+  <script src="https://unpkg.com/konva@9.3.15/konva.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="studio-body">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5B2C3K4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Studio Top Header -->
+  <header class="studio-topbar">
+    <div class="studio-brand">
+      <a href="index.html" class="st-btn st-btn-ghost" title="Back to MG Buildcon"><i class="fas fa-arrow-left"></i> Home</a>
+      <img src="images/IMG-20250508-WA0002.png" alt="MG Buildcon">
+            <nav class="studio-quick-nav" aria-label="Site navigation"><a href="construction.html">Construction</a><a href="packages.html">Packages</a><a href="calculator.html">Calculator</a><a href="project.html">Projects</a><a href="contact.html">Contact</a></nav>
+      <input type="text" id="projectTitleInput" class="studio-project-title" value="Untitled Building Project" placeholder="Enter Project Name" aria-label="Project Name">
+    </div>
+
+    <div class="studio-top-actions">
+      <button type="button" id="btnUndo" class="st-btn st-btn-ghost" title="Undo"><i class="fas fa-undo"></i> Undo</button>
+      <button type="button" id="btnRedo" class="st-btn st-btn-ghost" title="Redo"><i class="fas fa-redo"></i> Redo</button>
+      <button type="button" id="btnSaveLocal" class="st-btn st-btn-ghost"><i class="fas fa-save"></i> Save</button>
+      <button type="button" id="btnOpenSaved" class="st-btn st-btn-ghost"><i class="fas fa-folder-open"></i> My Designs</button>
+      <label class="st-btn st-btn-ghost" style="cursor:pointer;">
+        <i class="fas fa-file-import"></i> Import JSON
+        <input type="file" id="importJsonInput" accept=".json" hidden>
+      </label>
+      <button type="button" id="btnFinishWhatsapp" class="st-btn st-btn-wa"><i class="fab fa-whatsapp"></i> Finish &amp; Send Quote</button>
+    </div>
+  </header>
+
+  <!-- 8-Stage Workflow Navigation -->
+  <nav class="studio-stages">
+    <div class="stage-tabs" id="stageTabs">
+      <button type="button" class="stage-tab active" data-stage="plot">1. Category &amp; Plot</button>
+      <button type="button" class="stage-tab" data-stage="structure">2. Structure &amp; Floors</button>
+      <button type="button" class="stage-tab" data-stage="floorplan">3. 2D Floor Plan</button>
+      <button type="button" class="stage-tab" data-stage="interiors">4. Interiors &amp; Materials</button>
+      <button type="button" class="stage-tab" data-stage="exterior">5. Exterior &amp; Garden</button>
+      <button type="button" class="stage-tab" data-stage="mep">6. MEP &amp; Smart</button>
+      <button type="button" class="stage-tab" data-stage="estimate">7. Cost Estimate</button>
+      <button type="button" class="stage-tab" data-stage="export">8. Export &amp; WhatsApp</button>
+    </div>
+
+    <div class="view-mode-switch">
+      <button type="button" class="st-btn st-btn-light" data-viewmode="2d">2D</button>
+      <button type="button" class="st-btn st-btn-light active" data-viewmode="split">Split 2D+3D</button>
+      <button type="button" class="st-btn st-btn-light" data-viewmode="3d">3D</button>
+    </div>
+  </nav>
+
+  <!-- Main 3-Column Studio Workbench -->
+  <div class="studio-workspace">
+    <!-- Left Dock: Stage Controls -->
+    <aside class="studio-sidebar" id="leftStagePanel"></aside>
+
+    <!-- Center Dual Canvas Viewport -->
+    <main class="studio-viewport" id="studioViewport">
+      <div class="viewport-toolbar">
+        <div class="toolbar-group">
+          <strong style="font-size:0.78rem;">Floor:</strong>
+          <select id="activeFloorSelect" class="st-input" style="width:auto;padding:4px 8px;"></select>
+          <button type="button" class="st-btn st-btn-light active" data-tool="select"><i class="fas fa-mouse-pointer"></i> Select</button>
+          <button type="button" class="st-btn st-btn-light" data-tool="draw_wall"><i class="fas fa-pen"></i> Draw Wall</button>
+          <button type="button" class="st-btn st-btn-light" data-tool="place_door"><i class="fas fa-door-open"></i> + Door</button>
+          <button type="button" class="st-btn st-btn-light" data-tool="place_window"><i class="fas fa-window-maximize"></i> + Window</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" id="btnZoomIn2D" class="st-btn st-btn-light" title="Zoom In 2D"><i class="fas fa-search-plus"></i></button>
+          <button type="button" id="btnZoomOut2D" class="st-btn st-btn-light" title="Zoom Out 2D"><i class="fas fa-search-minus"></i></button>
+          <button type="button" id="btnFit2D" class="st-btn st-btn-light" title="Fit Plot"><i class="fas fa-compress-arrows-alt"></i></button>
+          <button type="button" id="btnToggleFullscreen" class="st-btn st-btn-light" title="Fullscreen"><i class="fas fa-expand"></i></button>
+        </div>
+      </div>
+
+      <div class="canvas-split mode-split" id="canvasSplit">
+        <div class="canvas-pane pane-2d" id="konvaContainer">
+          <span class="pane-badge">2D Interactive Plan (Konva)</span>
+        </div>
+
+        <div class="canvas-pane pane-3d" id="threeContainer">
+          <span class="pane-badge">3D Live Studio (Three.js)</span>
+          <div class="pane-3d-controls">
+            <button type="button" data-cam="isometric" class="active">3D Iso</button>
+            <button type="button" data-cam="front">Front</button>
+            <button type="button" data-cam="rear">Rear</button>
+            <button type="button" data-cam="left">Left</button>
+            <button type="button" data-cam="right">Right</button>
+            <button type="button" data-cam="top">Top</button>
+            <button type="button" id="btnCutaway">Cutaway</button>
+            <button type="button" id="btnWalkthrough">Walkthrough</button>
+            <button type="button" id="btnDayNight">Night</button>
+            <select id="threeFloorFilter" style="background:#2A2D35;color:#fff;border:none;border-radius:5px;font-size:0.72rem;padding:2px 6px;">
+              <option value="all">Entire Building</option>
+              <option value="interior_only">Interior Only</option>
+              <option value="exterior_only">Exterior Only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Inspector Panel -->
+    <aside class="studio-inspector">
+      <div class="cost-pill">
+        <div>
+          <span style="font-size:0.7rem;opacity:0.75;display:block;">Indicative Estimate</span>
+          <strong id="liveEstimateTotal">₹0</strong>
+        </div>
+        <span id="liveBuiltUpBadge" style="font-size:0.74rem;background:rgba(255,255,255,0.12);padding:4px 8px;border-radius:6px;">0 sq.ft.</span>
+      </div>
+
+      <div id="collisionBanner" class="disclaimer-box" style="display:none;background:#FEF2F2;border-color:#FECACA;color:#991B1B;"></div>
+
+      <div id="rightInspectorContent"></div>
+
+      <div class="disclaimer-box">
+        <strong>Note:</strong> Conceptual planning tool only. Cost estimates, visual MEP/smart markers &amp; layouts are indicative, not validated structural or formal quotations.
+      </div>
+    </aside>
+  </div>
+
+  <!-- WhatsApp & Completion Modal -->
+  <div class="st-modal-backdrop" id="whatsappModal">
+    <div class="st-modal">
+      <div class="st-modal-head">
+        <div>
+          <h3 style="font-family:var(--st-font-head);font-size:1.15rem;">Your Dream Building Design Is Ready!</h3>
+          <p style="font-size:0.8rem;opacity:0.9;">Download your package or send full details to MG Buildcon on WhatsApp</p>
+        </div>
+        <button type="button" id="closeWaModal" class="st-btn st-btn-ghost"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="st-modal-body">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <button type="button" id="modalBtnZip" class="st-btn st-btn-primary"><i class="fas fa-file-archive"></i> Download Project (.ZIP)</button>
+          <button type="button" id="modalBtnPdf" class="st-btn st-btn-gold"><i class="fas fa-file-pdf"></i> Download PDF Report</button>
+          <button type="button" id="modalBtnEdit" class="st-btn st-btn-light"><i class="fas fa-edit"></i> Edit Design</button>
+        </div>
+
+        <form id="studioWhatsappForm">
+          <div class="form-row-2">
+            <div class="st-field">
+              <label>Customer Name *</label>
+              <input type="text" id="waCustName" class="st-input" placeholder="Your full name" required>
+            </div>
+            <div class="st-field">
+              <label>Mobile Number *</label>
+              <input type="tel" id="waCustPhone" class="st-input" placeholder="+91 98801 66879" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="st-field">
+              <label>City / Plot Location *</label>
+              <input type="text" id="waCustLoc" class="st-input" placeholder="e.g., Jayanagar, Bengaluru" required>
+            </div>
+            <div class="st-field">
+              <label>Email Address (Optional)</label>
+              <input type="email" id="waCustEmail" class="st-input" placeholder="you@email.com">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="st-field">
+              <label>Expected Budget (Optional)</label>
+              <input type="text" id="waCustBudget" class="st-input" placeholder="Auto-filled from estimate">
+            </div>
+            <div class="st-field">
+              <label>Preferred Consultation Time</label>
+              <input type="text" id="waCustTime" class="st-input" placeholder="e.g., Morning 11 AM">
+            </div>
+          </div>
+          <button type="submit" class="st-btn st-btn-wa" style="width:100%;justify-content:center;padding:11px;font-size:0.95rem;">
+            <i class="fab fa-whatsapp"></i> Send to MG Buildcon on WhatsApp
+          </button>
+        </form>
+        <p style="font-size:0.75rem;color:var(--st-muted);margin-top:10px;">
+          Note: WhatsApp pre-fills your complete project summary text. Please press Send in WhatsApp and attach your downloaded PDF or ZIP file if desired.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Projects Modal -->
+  <div class="st-modal-backdrop" id="savedProjectsModal">
+    <div class="st-modal">
+      <div class="st-modal-head">
+        <h3 style="font-family:var(--st-font-head);font-size:1.1rem;">Saved Local Designs (IndexedDB)</h3>
+        <button type="button" id="closeSavedModal" class="st-btn st-btn-ghost"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="st-modal-body" id="savedProjectsList"></div>
+    </div>
+  </div>
+
+  <div class="studio-toast" id="studioToast"></div>
+
+  <script src="js/analytics.js?v=20261219"></script>
+  <script src="js/designer-data.js?v=20261219"></script>
+  <script src="js/designer-state.js?v=20261219"></script>
+  <script src="js/designer-storage.js?v=20261219"></script>
+  <script src="js/designer-estimator.js?v=20261219"></script>
+  <script src="js/designer-planner2d.js?v=20261219"></script>
+  <script src="js/designer-engine3d.js?v=20261219"></script>
+  <script src="js/designer-exporter.js?v=20261219"></script>
+  <script src="js/designer-app.js?v=20261219"></script>
+</body>
+</html>
