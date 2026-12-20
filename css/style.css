@@ -57,6 +57,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -64,8 +66,31 @@ body {
   color: var(--text-body);
   background-color: var(--bg-white);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent CSS Grid tracks from expanding past viewport on long nowrap children */
+.hero-grid > *,
+.authority-split > *,
+.process-detail-card > *,
+.services-grid-4 > *,
+.packages-grid-4 > *,
+.pillars-grid-5 > *,
+.projects-grid-3 > *,
+.testimonials-grid-3 > *,
+.quick-calc-controls > *,
+.quote-form-grid > *,
+.footer-grid > *,
+.split-grid > *,
+.calc-layout > *,
+.contact-grid > *,
+.jobs-grid > *,
+.cards-grid-3 > *,
+.cards-grid-2 > *,
+.team-grid > * {
+  min-width: 0;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -161,7 +186,22 @@ button, input, select, textarea {
   border: 2px solid transparent;
   transition: var(--transition);
   text-align: center;
+  max-width: 100%;
   white-space: nowrap;
+}
+
+.hero-3d-cta-wrap {
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-3d-cta-btn {
+  padding: 14px 24px;
+  font-size: 1rem;
+  box-shadow: 0 10px 26px rgba(212, 155, 53, 0.34);
 }
 
 .btn-primary {
@@ -2413,6 +2453,26 @@ button, input, select, textarea {
     padding: 52px 0;
   }
 
+  .btn {
+    white-space: normal;
+    line-height: 1.35;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+  }
+
+  .navbar {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-wordmark {
+    min-width: 0;
+  }
+
   .section-header {
     margin-bottom: 34px;
   }
@@ -2422,15 +2482,56 @@ button, input, select, textarea {
   }
 
   .brand-wordmark strong {
-    font-size: 1.08rem;
+    font-size: 1.04rem;
   }
 
   .brand-wordmark small {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
+  }
+
+  .hero-left h1 {
+    font-size: clamp(1.62rem, 7vw, 2.15rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero-lead {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+
+  .hero-location-pill {
+    font-size: 0.75rem;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hero-offer-banner {
+    padding: 13px 14px;
+    max-width: 100%;
+  }
+
+  .hero-3d-cta-btn {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.92rem;
   }
 
   .hero-form-card {
-    padding: 20px 18px;
+    padding: 20px 16px;
+  }
+
+  .form-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .phone-input-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .phone-input-wrap .form-input {
+    min-width: 0;
   }
 
   .hero-trust-row {
@@ -2508,16 +2609,21 @@ button, input, select, textarea {
   }
 
   .sticky-quote-tab {
-    padding: 11px 7px;
-    font-size: 0.78rem;
     top: auto;
-    bottom: 96px;
-    transform: rotate(180deg);
+    bottom: 12px;
+    right: 12px;
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 0.78rem;
+    box-shadow: 0 6px 18px rgba(200, 75, 36, 0.34);
   }
 
   .floating-social-stack {
-    left: 14px;
-    bottom: 14px;
+    left: 12px;
+    bottom: 12px;
+    flex-direction: row;
     gap: 8px;
   }
 
@@ -2528,10 +2634,14 @@ button, input, select, textarea {
 
   .instagram-float,
   .whatsapp-float {
-    padding: 12px;
-    width: 44px;
-    height: 44px;
+    padding: 10px;
+    width: 42px;
+    height: 42px;
     justify-content: center;
+  }
+
+  .site-footer {
+    padding-bottom: 76px;
   }
 
   .footer-bottom {
